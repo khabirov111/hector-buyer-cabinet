@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Учебный кабинет покупателя: статус заявки, подбор товаров и скачивание счёта.">
+  <meta name="theme-color" content="#f3f6fa">
+  <title>Гектор — Кабинет покупателя</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230e3538'/%3E%3Cpath d='M20 17v30m24-30v30M20 32h24' fill='none' stroke='%2379ffcb' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К заявке</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#main" aria-label="Гектор, к заявке"><span class="mark" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M11 8v20m14-20v20M11 18h14"/></svg></span><span>Гектор<small>Кабинет покупателя</small></span></a>
+      <nav aria-label="Разделы заявки"><a href="#overview">Обзор</a><a href="#positions">Позиции</a><a href="#payer">Реквизиты</a></nav>
+      <span class="demo"><span aria-hidden="true"></span>Учебная заявка</span>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <div class="context"><div><p class="crumb">Заявки <span aria-hidden="true">/</span> <span id="crumb-id"></span></p><h1>Заявка <span id="order-id"></span></h1></div>
+      <label class="scenario" for="scenario"><span>Показать состояние</span><select id="scenario"><option value="partial" selected>Частичное предложение</option><option value="received">Заявка принята</option><option value="sourcing">Подбираем товары</option><option value="confirmed">Поставка по 9 позициям</option><option value="shipping">Готовим отгрузку</option></select></label>
+    </div>
+    <div id="load-status" role="status">Загружаем заявку…</div>
+    <div id="app" hidden>
+      <section id="overview" class="overview" aria-label="Обзор заявки">
+        <article class="hero">
+          <div class="hero-copy"><span class="stage-pill" id="stage-pill"></span><h2 id="stage-title"></h2><p id="stage-description"></p></div>
+          <div class="hero-meta"><span id="hero-progress"></span><span id="buyer-short"></span></div>
+        </article>
+        <aside class="summary" aria-label="Сумма и документы">
+          <div class="summary-top"><span id="amount-label"></span><span class="payment" id="payment"></span></div>
+          <strong id="amount"></strong><p id="amount-note"></p>
+          <a class="download" id="invoice" href="./data/invoice-demo.pdf" download="invoice-demo-853933.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Скачать учебный счёт</a>
+          <div class="invoice-note" id="invoice-note"></div>
+        </aside>
+      </section>
+
+      <section class="timeline panel" aria-labelledby="process">
+        <div class="panel-title"><div><h2 id="process">Как идёт обработка</h2><p id="stage-count"></p></div></div>
+        <ol id="step-list"></ol>
+      </section>
+
+      <section class="panel positions" id="positions" aria-labelledby="position-title">
+        <div class="panel-title"><div><h2 id="position-title">Товары в заявке</h2><p id="positions-desc"></p></div></div>
+        <div class="filter-row" role="group" aria-label="Фильтр позиций">
+          <button type="button" class="filter" data-filter="all" aria-pressed="true">Все <span id="filter-all"></span></button>
+          <button type="button" class="filter" data-filter="matched" aria-pressed="false">С предложением <span id="filter-ready"></span></button>
+          <button type="button" class="filter" data-filter="pending" aria-pressed="false">Без предложения <span id="filter-pending"></span></button>
+        </div>
+        <p id="filter-info" class="sr" role="status"></p>
+        <table aria-describedby="positions-desc">
+          <thead><tr><th scope="col">Запрос и предложение</th><th scope="col">Количество</th><th scope="col">За единицу</th><th scope="col">Сумма</th><th scope="col">Отгрузка</th></tr></thead>
+          <tbody id="lines"></tbody>
+        </table>
+        <p id="empty" class="empty" hidden>По этому фильтру позиций нет.</p>
+        <div class="table-foot"><div><strong id="table-caption"></strong><small id="table-note"></small></div><strong id="table-total"></strong></div>
+      </section>
+
+      <section class="panel payer" id="payer" aria-labelledby="payer-title">
+        <div class="panel-title"><div><h2 id="payer-title">Реквизиты плательщика</h2><p>Учебные данные. Для оплаты не использовать.</p></div></div>
+        <dl id="buyer"></dl>
+      </section>
+      <p id="state-announcement" class="sr" role="status"></p>
+    </div>
+  </main>
+  <footer class="footer"><div><span>Гектор · Кабинет покупателя</span><span>Демо без реальных платежей</span></div></footer>
+</body>
+</html>
